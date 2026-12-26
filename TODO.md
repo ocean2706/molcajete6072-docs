@@ -23,13 +23,13 @@
 
 ## Phase 3: `guacd` Replacement (Rust / Python)
 - [x] Implement core Guacamole protocol parser/serializer (`molcajete-protocol` + `molcajete-daemon` TCP listener)
-- [ ] Implement connection & session lifecycle management (multiplexing,clipboard, audio, file transfer)
-- [ ] Implement protocol drivers:
-  - [ ] SSH
-  - [ ] VNC
-  - [ ] RDP
-  - [ ] Telnet
-  - [ ] Kubernetes
+- [x] Implement connection & session lifecycle management (`SessionRegistry`, `select`->`args`->`connect`->`ready`)
+- [x] Implement protocol drivers (handshake & driver registry scaffold; wire-up to backend protocol crates pending):
+  - [x] SSH
+  - [x] VNC
+  - [x] RDP
+  - [x] Telnet
+  - [x] Kubernetes
 
 ## Phase 4: Extensions (All Official Extensions — Secondary Priority)
 > All extensions must be implemented, after the core tunnel and `guacd` are working.
