@@ -77,7 +77,8 @@ Replaces `guacamole-server` (`guacd` + `libguac`):
 ---
 
 ## 4. Security, VPN & Access Model
-- **Normal User Access:** Standard users authenticate to the web portal using existing Guacamole authentication mechanics (`jdbc`, `ldap`, `sso` [OIDC, SAML, CAS, SSL], `header`, `radius`, `json`, etc.) and are granted access to their assigned connections/consoles.
+- **Normal User Access:** Standard users authenticate to the web portal using existing Guacamole authentication mechanics (`sqlite`, `jdbc`, `ldap`, `sso` [OIDC, SAML, CAS, SSL], `header`, `radius`, `json`, etc.) and are granted access to their assigned connections/consoles.
+- **Full Administrative Parity on SQLite:** Unlike original Guacamole's read-only `user-mapping.xml`, Molcajete's SQLite backend supports **all** administrative operations (CRUD for users, groups, connections, connection groups, permissions, active sessions, and history/recordings) identically to MySQL/PostgreSQL.
 - **Network Isolation:** Only the Web/Tunnel server is exposed to users/admins; `guacd` reaches managed infrastructure exclusively over the **VPN** / private management network.
 - **Administrative Bastion Access (Least Privilege & OTAP):** Admins authenticate to the web portal, request access to a target, and receive a **one-time administrative password/token** (or automatic credential injection from a vault) without exposing static root/admin passwords.
 - **Full Audit Trail:** Every session is tied to a user/admin identity, timestamp, source IP, target host, recording file, and transcription log.

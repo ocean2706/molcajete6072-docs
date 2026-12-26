@@ -19,6 +19,7 @@
 - [x] Implement REST API endpoints expected by the Guacamole frontend (`/api/tokens`, `/api/session`, `/api/languages`, `/api/session/data/sqlite/connections`)
 - [x] Draft WebSocket tunnel (`/websocket-tunnel`) proxying Guacamole protocol frames to/from `guacd` (`bindings/python/app.py`)
 - [x] Implement SQLite-based user/connection configuration (`auth.py` + `setup_cli.py`) for initial end-to-end testing
+- [ ] Implement full administrative CRUD parity on SQLite (users, groups, connections, connection groups, permissions, active sessions, history) matching MySQL/PostgreSQL
 
 ## Phase 3: `guacd` Replacement (Rust / Python)
 - [x] Implement core Guacamole protocol parser/serializer (`molcajete-protocol` + `molcajete-daemon` TCP listener)
