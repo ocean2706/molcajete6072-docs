@@ -16,9 +16,9 @@
 
 ## Phase 2: Core Web & Tunnel Server (No Java / No Tomcat)
 - [x] Draft rewritten JS client (`molcajete-client.js`) and static test UI (`web/index.html`)
-- [ ] Implement REST API endpoints expected by the Guacamole frontend (`/api/tokens`, `/api/session/...`, `/api/patches`, etc.)
+- [x] Implement REST API endpoints expected by the Guacamole frontend (`/api/tokens`, `/api/session`, `/api/languages`, `/api/session/data/sqlite/connections`)
 - [x] Draft WebSocket tunnel (`/websocket-tunnel`) proxying Guacamole protocol frames to/from `guacd` (`bindings/python/app.py`)
-- [ ] Implement basic file-based user/connection configuration (equivalent to `user-mapping.xml`) for initial end-to-end testing
+- [x] Implement SQLite-based user/connection configuration (`auth.py` + `setup_cli.py`) for initial end-to-end testing
 
 ## Phase 3: `guacd` Replacement (Rust / Python)
 - [x] Implement core Guacamole protocol parser/serializer (`molcajete-protocol` + `molcajete-daemon` TCP listener)
@@ -58,7 +58,7 @@
 
 ## Phase 5: Setup, Packaging & HA Deployment
 - [x] `molcajete setup` CLI (SQLite WAL init, admin creation, mandatory TOTP provisioning)
-- [ ] Wire `auth.py` (SQLite + TOTP) into `molcajete6072-client` `/api/tokens` & `/websocket-tunnel`
+- [x] Wire `auth.py` (SQLite + TOTP) into `molcajete6072-client` `/api/tokens` & `/websocket-tunnel`
 - [ ] End-to-end tests (Web UI -> Tunnel -> `guacd` -> SSH/VNC/RDP)
 - [ ] Single-node deployment (systemd services, OpenResty/Nginx TLS + rate-limiting, Docker/Podman)
 - [ ] HA / Multi-node cluster (PostgreSQL or rqlite/LiteFS, Keepalived/LB + 2+ OpenResty, stateless `molcajete6072-client`, active-active `molcajete6072-server` pool, Raft/HA `molcajete6072-idgate`)
