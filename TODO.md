@@ -64,4 +64,5 @@
 - [x] Deployment scenarios scaffolded in `molcajete6072-deployer/scenarios/` (`single-server`, `separate-roles`, `ha`, `multi-tenant`)
 - [x] Implement multi-tenant datacenter schema & scoping (`companies` -> `datacenters` -> `connections`, `company_admin` role) in `auth.py`, `app.py`, and `molcajete6072-idgate`
 - [x] Draft NetBox & open-source asset management (Snipe-IT, GLPI) interconnectors in `molcajete6072-client` and `molcajete6072-idgate`
+- [x] Draft SIEM exporter (CEF/Syslog & JSON for Wazuh, Graylog, OpenSearch) in `molcajete6072-idgate/integrations/siem_exporter.py`
 - [ ] HA / Multi-node cluster (PostgreSQL or rqlite/LiteFS, Keepalived/LB + 2+ OpenResty, stateless `molcajete6072-client`, active-active `molcajete6072-server` pool, Raft/HA `molcajete6072-idgate`)
