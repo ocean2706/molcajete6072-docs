@@ -106,4 +106,5 @@ All official Guacamole extensions are planned after the core tunnel and `guacd` 
 - **`molcajete6072-client` (Web/Tunnel):** Stateless horizontal scaling behind Nginx/HAProxy/OpenResty with sticky WebSocket routing (or Redis-backed session state).
 - **`molcajete6072-server` (`guacd`):** Active-active pool of `guacd` nodes; client/load-balancer routes new connections by least-load/healthcheck.
 - **`molcajete6072-idgate`:** Active-passive or Raft-backed HA cluster with replicated encrypted vault/CA state and PostgreSQL/CockroachDB backend.
-- **Deployment Project/Scripts:** Dedicated deployment repo/scripts (systemd units, Docker/Podman Compose, Ansible/Terraform, and Nginx/OpenResty configs) for reproducible single-node and HA rollouts.
+- **Deployment Project/Scripts:** Dedicated deployment repo (`molcajete6072-deployer`) with scenarios: `single-server`, `separate-roles`, `ha`, and `multi-tenant`.
+- **Multi-Tenant Datacenter Model:** `companies` -> `datacenters` (`company_id`) -> `connections` (`datacenter_id`); `users` scoped by `company_id` with `company_admin` role for per-company administration.

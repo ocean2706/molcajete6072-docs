@@ -61,5 +61,6 @@
 - [x] `molcajete setup` CLI (SQLite WAL init, admin creation, mandatory TOTP provisioning)
 - [x] Wire `auth.py` (SQLite + TOTP) into `molcajete6072-client` `/api/tokens` & `/websocket-tunnel`
 - [ ] End-to-end tests (Web UI -> Tunnel -> `guacd` -> SSH/VNC/RDP)
-- [x] Single-node deployment (`molcajete6072-deployer`: `docker-compose.yml`, OpenResty `nginx.conf`, `setup.sh`)
+- [x] Deployment scenarios scaffolded in `molcajete6072-deployer/scenarios/` (`single-server`, `separate-roles`, `ha`, `multi-tenant`)
+- [ ] Implement multi-tenant datacenter schema & scoping (`companies` -> `datacenters` -> `connections`, `company_admin` role) in `auth.py` & `app.py`
 - [ ] HA / Multi-node cluster (PostgreSQL or rqlite/LiteFS, Keepalived/LB + 2+ OpenResty, stateless `molcajete6072-client`, active-active `molcajete6072-server` pool, Raft/HA `molcajete6072-idgate`)
