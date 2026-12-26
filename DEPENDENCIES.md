@@ -35,9 +35,9 @@ Mapping of original Apache Guacamole dependencies (`guacamole-server-main` and `
 | **Google Guice** / **Jersey (HK2)** | Java Dependency Injection & JAX-RS REST framework | Native `axum` routers/state (Rust) or `FastAPI` DI (Python) |
 | **Jackson** (`jackson-databind`, `jackson-dataformat-yaml`) | JSON & YAML serialization | Rust `serde` / `serde_json` / `serde_yaml` (or Python `pydantic`) |
 | **Google Guava** | Java utility collections/caching | Rust `std` / `dashmap` / `moka` |
-| **JDBC Drivers** (MySQL, PostgreSQL, SQL Server) | Database connectivity for `guacamole-auth-jdbc` | Rust `sqlx` (Postgres/MySQL) / `tiberius` (MSSQL) or Python `SQLAlchemy` |
+| **JDBC Drivers** (MySQL, PostgreSQL, SQL Server) | Database connectivity for `guacamole-auth-jdbc` | **SQLite** (WAL mode, full CRUD parity) first; Rust `sqlx` (Postgres/MySQL) for HA |
 | **LDAP** (Java JNDI / Apache Directory) | LDAP/AD authentication & directory lookup | Rust `ldap3` crate (or Python `ldap3`) |
 | **SSO** (OIDC / SAML 2.0 / CAS / SSL) | Federated authentication | Rust `openidconnect`, `samael` (SAML), Nginx `ssl_client_certificate` |
 | **MFA** (TOTP / Duo / RADIUS) | Second-factor authentication | Rust `totp-rs`, HTTP client (Duo), `radius` crate |
 | **Vaults** (Keeper Secrets Manager, etc.) | Secret retrieval & credential injection | Rust/Python HTTP/SDK client + internal OTAP vault |
-| **AngularJS / `guacamole-common-js`** | Frontend UI & Guacamole JS protocol client | Keep **`guacamole-common-js`**; serve static UI from Rust/Python/Nginx |
+| **AngularJS / `guacamole-common-js`** | Frontend UI & Guacamole JS protocol client | **Clean ES6+ rewrite** (`molcajete-client.js`) served from Rust/Python/OpenResty |
