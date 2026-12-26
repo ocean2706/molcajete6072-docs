@@ -62,5 +62,5 @@
 - [x] Wire `auth.py` (SQLite + TOTP) into `molcajete6072-client` `/api/tokens` & `/websocket-tunnel`
 - [ ] End-to-end tests (Web UI -> Tunnel -> `guacd` -> SSH/VNC/RDP)
 - [x] Deployment scenarios scaffolded in `molcajete6072-deployer/scenarios/` (`single-server`, `separate-roles`, `ha`, `multi-tenant`)
-- [ ] Implement multi-tenant datacenter schema & scoping (`companies` -> `datacenters` -> `connections`, `company_admin` role) in `auth.py` & `app.py`
+- [x] Implement multi-tenant datacenter schema & scoping (`companies` -> `datacenters` -> `connections`, `company_admin` role) in `auth.py`, `app.py`, and `molcajete6072-idgate`
 - [ ] HA / Multi-node cluster (PostgreSQL or rqlite/LiteFS, Keepalived/LB + 2+ OpenResty, stateless `molcajete6072-client`, active-active `molcajete6072-server` pool, Raft/HA `molcajete6072-idgate`)
