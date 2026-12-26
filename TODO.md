@@ -54,8 +54,8 @@
 - [ ] `guacamole-auth-ban` (Brute-force protection / IP banning)
 
 ### Vaults & Recording
-- [ ] `guacamole-vault` (Secret/credential retrieval, e.g. Keeper Secrets Manager)
-- [ ] `guacamole-history-recording-storage` (Session recording playback & storage)
+- [x] `guacamole-vault` (Secret/credential retrieval & injection via `molcajete6072-idgate` `/api/v1/vault/secrets`)
+- [x] `guacamole-history-recording-storage` (Session recording `.guac` storage & playback via `recording.py` + `/api/session/data/sqlite/history/recordings`)
 
 ## Phase 5: Setup, Packaging & HA Deployment
 - [x] `molcajete setup` CLI (SQLite WAL init, admin creation, mandatory TOTP provisioning)
