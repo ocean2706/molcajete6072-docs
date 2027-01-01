@@ -40,3 +40,11 @@ Every message is a sequence of UTF-8 instructions:
 ## 4. Transport Modes
 - **WebSocket (`/websocket-tunnel`):** Full-duplex text frames carrying raw Guacamole instructions directly between browser and `guacd`.
 - **HTTP Tunnel (Fallback):** `POST /tunnel?connect`, `GET /tunnel?read:<uuid>:<index>`, `POST /tunnel?write:<uuid>` (chunked HTTP streaming when WebSockets are blocked).
+
+
+---
+
+## 5. Binary RDTP & Terminal Endpoints (molcajete6072 + RDTP)
+- **`/ws-rdtp` (Binary WebSocket `0x02`):** Streams `<x:u16, y:u16, mime:u8> + bytes` (`0=jpeg`, `1=png`, `2=h264`) for GPU `createImageBitmap()` / WebCodecs `VideoDecoder`, and accepts `RDT\x03` input frames.
+- **`/ws-terminal` (Text WebSocket `0x01`):** Streams UTF-8 SSH/TTY I/O with structured non-TTY audit logging (`/tmp/molcajete-terminal-audit.jsonl`).
+- **`molcajete6072-idgate` (`/auth/login`):** PAM authentication issuing signed session tokens (`--bypass` available for dev testing).

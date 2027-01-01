@@ -66,3 +66,12 @@
 - [x] Draft NetBox & open-source asset management (Snipe-IT, GLPI) interconnectors in `molcajete6072-client` and `molcajete6072-idgate`
 - [x] Draft SIEM exporter (CEF/Syslog & JSON for Wazuh, Graylog, OpenSearch) in `molcajete6072-idgate/integrations/siem_exporter.py`
 - [ ] HA / Multi-node cluster (PostgreSQL or rqlite/LiteFS, Keepalived/LB + 2+ OpenResty, stateless `molcajete6072-client`, active-active `molcajete6072-server` pool, Raft/HA `molcajete6072-idgate`)
+
+## RDTP & Enterprise Proxy Roadmap
+- [x] Binary `/ws-rdtp` WebSocket + `createImageBitmap()` canvas client
+- [x] `/ws-terminal` text stream + structured non-TTY audit logging
+- [x] Localhost Unix-socket fast path (`/tmp/rdtp-server.sock`)
+- [x] `molcajete6072-idgate` PAM `/auth/login` endpoint
+- [ ] Multi-hop proxy chains & gateways for deep segmented networks
+- [ ] Hardware H.264 / WebCodecs / WebRTC video stream
+- [ ] Web proxy `<iframe>` endpoint
